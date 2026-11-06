@@ -1,0 +1,32 @@
+# Install with:  python -m uv pip install --python .venv -r requirements.txt -c constraints.txt \
+#                  --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cu124
+# (scripts\install.ps1 does this, choosing the CUDA or CPU PyTorch index automatically)
+
+# --- Core service ---
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.12
+sqlalchemy>=2.0.30
+psutil>=6.0
+nvidia-ml-py>=12.0
+imageio-ffmpeg>=0.5
+httpx>=0.27
+soundfile>=0.12
+truststore>=0.10            # verify TLS with the Windows certificate store
+
+# --- AI engines ---
+chatterbox-tts==0.1.7       # pins torch 2.6 / transformers 5.2
+kokoro>=0.9.4
+misaki[en]>=0.9.4
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+faster-whisper>=1.1
+speechbrain>=1.0
+scikit-learn>=1.4
+demucs>=4.0.1
+deepfilternet>=0.5.6
+noisereduce>=3.0            # spectral-gating fallback
+accelerate>=1.0             # AudioLDM 2 CPU offload
+setuptools<81               # resemble-perth (Chatterbox watermarker) imports pkg_resources
+
+# --- Tests ---
+pytest>=8.0

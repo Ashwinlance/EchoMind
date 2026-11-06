@@ -1,0 +1,17 @@
+# Auxiliary environment (backend\.venv-aux): engines that need transformers 4.x, isolated from
+# Chatterbox's transformers 5.x / diffusers 0.29. Runs as a subprocess worker
+# (echomind/engines/aux_worker.py). Used by Sound Effects (AudioLDM 2) and, optionally, Voice Design.
+# All packages come from PyPI (+ the PyTorch CUDA index). Exact pins = reproducible installs.
+torch==2.6.0+cu124
+torchaudio==2.6.0+cu124
+# 4.46.1 is the single version satisfying both diffusers 0.32.2 (AudioLDM 2) and parler-tts 0.2.3
+transformers==4.46.1
+diffusers==0.32.2
+accelerate==1.15.0
+soundfile>=0.12
+numpy>=1.26,<2.0
+sentencepiece
+# descript-audiotools (Voice Design) requires protobuf < 5; transformers 4.46 works with 4.x
+protobuf>=4.0,<5.0
+truststore>=0.10
+pip

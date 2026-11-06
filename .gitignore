@@ -1,0 +1,106 @@
+# runtime data (database, uploads, generated audio, model weights)
+data/
+
+# python
+backend/.venv/
+backend/.venv-aux/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/*.log
+backend/*.local.txt
+
+# node
+frontend/node_modules/
+frontend/dist/
+frontend/e2e/screenshots/
+frontend/test-results/
+frontend/playwright-report/
+
+# ---------------------------------------------------------------------------
+# Public-repository safety: never commit secrets, local environments, model
+# weights, recordings or user data. (Rules above are kept unchanged.)
+# ---------------------------------------------------------------------------
+
+# secrets and local configuration (.env.example is a template without secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*.secret
+secrets/
+
+# local Python / Node environments, wherever they are created
+.venv/
+.venv-*/
+venv/
+node_modules/
+
+# model weights and download caches (EchoMind downloads models into data/models)
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.gguf
+*.h5
+*.tflite
+.cache/
+huggingface/
+*.incomplete
+*.echomind-partial
+
+# audio and video: generated output, voice samples, consent recordings.
+# The E2E microphone fixtures (frontend/e2e/fixtures/*.wav) are synthetic and
+# are generated locally with backend/tests/make_e2e_fixtures.py.
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.oga
+*.opus
+*.m4a
+*.aac
+*.wma
+*.webm
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.m4v
+
+# local databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# logs, temporary files and build caches
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.tsbuildinfo
+.vite/
+.eslintcache
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+frontend/blob-report/
+
+# editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,11 @@
+# Optional Voice Design engine (Parler-TTS), installed into backend\.venv-aux on top of requirements-aux.txt:
+#   scripts\install.ps1 -VoiceDesign
+# Pinned PyPI releases (source distributions). Reviewed before adoption on 2026-11-06:
+#   * sha256 of all three archives matched PyPI's published digests
+#   * no install-time hooks, network access or shell commands in setup.py / setup.cfg / pyproject.toml
+#   * the "-unofficial" packages are re-publications of Descript's MIT-licensed audio codec/audiotools,
+#     uploaded the same day as parler-tts 0.2.3 so it could depend on them from PyPI; their only
+#     runtime download (dac.utils.download) points at github.com/descriptinc and is not used by Parler.
+parler-tts==0.2.3
+descript-audio-codec-unofficial==1.0.0
+descript-audiotools-unofficial==0.7.4
