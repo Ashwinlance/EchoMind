@@ -200,8 +200,9 @@ Fix ONE of these, then re-run the installer:
   }
 
   Write-Step "Done"
-  Write-Host "Start EchoMind with:  scripts\start.bat   (or: powershell -File scripts\start.ps1)" -ForegroundColor Green
-  Write-Host "Then open http://127.0.0.1:8765      Install log: $log"
+  Write-Host "Start EchoMind with:  scripts\start.bat   (opens http://127.0.0.1:8766 in your browser)" -ForegroundColor Green
+  Write-Host "Desktop shortcuts:    powershell -ExecutionPolicy Bypass -File scripts\create-shortcuts.ps1"
+  Write-Host "Install log: $log"
 } catch {
   Write-Host "`nINSTALL FAILED while $current" -ForegroundColor Red
   Write-Host "  $($_.Exception.Message)" -ForegroundColor Red

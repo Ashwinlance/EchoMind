@@ -41,11 +41,29 @@ The installer finishes by importing every engine library in both environments an
 
 | Command | What it does |
 |---|---|
-| `scripts\start.bat` | One click: serves the API and web UI on <http://127.0.0.1:8765> and opens the browser |
-| `scripts\start.ps1 -Port 9000 -NoBrowser` | Same, on a different port, without opening the browser |
+| `scripts\start.bat`, or the **EchoMind** desktop shortcut | Checks the environments (installs nothing), starts the backend (:8765) and the web UI (:8766) in the background, waits until both answer, and opens <http://127.0.0.1:8766>. If EchoMind is already running, it only opens the browser. |
+| `scripts\start.ps1 -Port 9000 -UiPort 9001 -NoBrowser` | Same, on other ports, without opening the browser |
+| `scripts\stop.bat`, or the **Stop EchoMind** desktop shortcut | Stops EchoMind's backend and web UI (see below) |
+| `scripts\create-shortcuts.ps1` | Creates the **EchoMind** and **Stop EchoMind** desktop shortcuts for this folder. `-EnableStartup` also starts EchoMind in the background when you sign in to Windows (off unless you run this); `-DisableStartup` turns that off again; `-Remove` deletes the shortcuts. |
 | `scripts\dev.ps1` | Development: backend on :8765 and the Vite dev server with hot reload on <http://127.0.0.1:5173>; Ctrl+C stops both |
 | `python -m echomind.cli models` (run in `backend` with the venv's interpreter) | List models and their status |
 | `python -m echomind.cli download --essential` (or `--all`, or model ids such as `parler-mini`) | Download model weights; resumes after interruptions |
+
+**How the launcher works.**
+
+- **Background servers:** the servers run as background processes without windows, so they keep running after the launcher's window closes.
+- **Logs and state:** the launcher records each server's process id, start time and program in `data\run\launcher.json`. It logs to `data\logs\launcher.log`, and each server's console output goes to `data\logs\backend.*.log` and `webui.*.log`.
+- **No duplicates:** a second double-click finds the running EchoMind and only opens the browser. Two launches at the same moment wait for each other.
+- **Ports:** the web UI uses port 8766 rather than Vite's usual 5173, so it doesn't collide with other Vite projects. `scripts\dev.ps1` still uses 5173. The backend also keeps serving the built UI (`frontend\dist`) on 8765.
+
+**What Stop stops.** Only processes it can prove are EchoMind's:
+
+- the servers recorded by the launcher (same process id, start time and program)
+- an EchoMind backend started another way: Python running `echomind.cli serve` with this folder's `backend\.venv` loaded
+- a web UI started another way: Vite running from this folder's `frontend`
+- the children of those servers (FFmpeg, the sound-effects worker, esbuild)
+
+Other Python and Node.js programs are never touched. A job that was still running is marked as failed the next time EchoMind starts.
 
 ## Environment variables
 

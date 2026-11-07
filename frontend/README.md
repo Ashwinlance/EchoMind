@@ -2,7 +2,7 @@
 
 The browser front end of EchoMind: React 19, TypeScript, Vite 6 and Tailwind CSS 4, with Lucide icons and wavesurfer.js waveforms. See the [project README](../README.md) for what EchoMind does and how to install it.
 
-In normal use you don't run this folder yourself. `scripts\install.ps1` builds it into `frontend/dist`, and the backend serves that build on <http://127.0.0.1:8765>.
+In normal use you don't run this folder yourself. `scripts\start.bat` (or the **EchoMind** desktop shortcut) serves it with Vite on <http://127.0.0.1:8766> and opens it in your browser. The installer also builds it into `frontend/dist`, which the backend serves on <http://127.0.0.1:8765>.
 
 ## Development
 

@@ -1,0 +1,7 @@
+# Windows batch files must keep CRLF line endings (cmd.exe can misparse LF-only files),
+# also in GitHub ZIP downloads and clones made with core.autocrlf=false.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.ico binary

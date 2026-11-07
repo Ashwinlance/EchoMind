@@ -1,6 +1,6 @@
 # Troubleshooting
 
-The application log is at `data\logs\echomind.log`. Every failed job also shows its error in **Home → Activity**.
+The application log is at `data\logs\echomind.log`. Every failed job also shows its error in **Home → Activity**. The launcher (`scripts\start.bat`, the **EchoMind** shortcut) logs to `data\logs\launcher.log`; the console output of the servers it starts is in `data\logs\backend.out.log`, `backend.err.log`, `webui.out.log` and `webui.err.log` (the previous run's copies end in `.prev`).
 
 | Symptom | Cause / fix |
 |---|---|
@@ -25,7 +25,10 @@ The application log is at `data\logs\echomind.log`. Every failed job also shows 
 | "Only X s of speech found" when cloning | Provide at least 10 s of clear, single-speaker speech. |
 | Subtitles can't be burned in | The FFmpeg build lacks libass. Download the SRT/VTT instead, or put a full FFmpeg build on `PATH` (it takes precedence). |
 | Voice Design: "Parler-TTS is not installed in backend\.venv-aux" | Run `scripts\install.ps1 -Only voice-design,verify`. This installs pinned PyPI releases (parler-tts 0.2.3) and downloads the 3.5 GB model; the download resumes if interrupted. |
-| Port 8765 already in use | `scripts\start.ps1 -Port 9000` |
+| The **EchoMind** window says "Port 8765 (EchoMind's backend) is already used by …" or "Port 8766 (EchoMind's web UI) …" | Another program uses that port; the message names it. Close it, or start EchoMind on other ports: `scripts\start.bat -Port 9000 -UiPort 9001`. |
+| The **EchoMind** window says "EchoMind could not start" and waits for a key | The line above names the failed step (missing environment, missing Node.js packages, or a server that stopped during startup, with the last lines of its log). Follow the fix it names. The full history is in `data\logs\launcher.log`. |
+| "… is running but does not answer" | A server from an earlier start hangs. Double-click **Stop EchoMind** (or run `scripts\stop.bat`), then start again. |
+| The desktop shortcuts stopped working after moving the EchoMind folder | Run `scripts\create-shortcuts.ps1` again from the new location. |
 | `Host not allowed` (421) | You're accessing EchoMind through a hostname other than localhost. Add it to `ECHOMIND_ALLOWED_HOSTS`. |
 | `Cross-site request blocked` (403) from a script | Scripts must authenticate with an API key: `Authorization: Bearer em_…`. |
 | Jobs show "Interrupted: the server was restarted" | Jobs run in-process. Re-run them after a restart. |

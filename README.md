@@ -30,10 +30,14 @@ You need **Python 3.10+**, **Node.js 20+**, about **25 GB** of free disk space, 
 ```powershell
 cd echomind
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -PullLlm
-scripts\start.bat
+powershell -ExecutionPolicy Bypass -File scripts\create-shortcuts.ps1
 ```
 
-Then open <http://127.0.0.1:8765>.
+The last command puts **EchoMind** and **Stop EchoMind** shortcuts on your desktop.
+
+- Double-click **EchoMind** (or run `scripts\start.bat`). It starts EchoMind in the background, waits until it's ready, and opens <http://127.0.0.1:8766> in your browser. If EchoMind is already running, it just opens the browser.
+- Double-click **Stop EchoMind** (or run `scripts\stop.bat`) to stop it. Only EchoMind's own processes are stopped.
+- Starting EchoMind when you sign in to Windows is off by default. Turn it on with `scripts\create-shortcuts.ps1 -EnableStartup`.
 
 The installer:
 - detects an NVIDIA GPU and installs CUDA PyTorch, or CPU PyTorch if there's no GPU
